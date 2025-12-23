@@ -1,0 +1,73 @@
+{
+  "rounds": [
+    {
+      "id": "mixed",
+      "name": "Mixed Madness (All Songs)",
+      "filter": {
+        "round": "*"
+      },
+      "questionsPerRound": 20
+    },
+    {
+      "id": "70s",
+      "name": "70s Classics",
+      "filter": {
+        "round": "70s Classics"
+      },
+      "questionsPerRound": 12
+    },
+    {
+      "id": "80s",
+      "name": "80s Anthems",
+      "filter": {
+        "round": "80s Anthems"
+      },
+      "questionsPerRound": 12
+    },
+    {
+      "id": "90s",
+      "name": "90s Bangers",
+      "filter": {
+        "round": "90s Bangers"
+      },
+      "questionsPerRound": 12
+    },
+    {
+      "id": "00s",
+      "name": "00s Hits",
+      "filter": {
+        "round": "00s Hits"
+      },
+      "questionsPerRound": 12
+    },
+    {
+      "id": "10s",
+      "name": "10s Pop & Party",
+      "filter": {
+        "round": "10s Pop & Party"
+      },
+      "questionsPerRound": 12
+    },
+    {
+      "id": "20s",
+      "name": "20s Current",
+      "filter": {
+        "round": "20s Current"
+      },
+      "questionsPerRound": 12
+    },
+    {
+      "id": "decades",
+      "name": "Decades Showdown (70s→20s)",
+      "sequence": [
+        "70s Classics",
+        "80s Anthems",
+        "90s Bangers",
+        "00s Hits",
+        "10s Pop & Party",
+        "20s Current"
+      ],
+      "questionsPerRound": 10
+    }
+  ]
+}

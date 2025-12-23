@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beat The Intro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🎧</div>
+        <div>
+          <div class="title">Beat The Intro</div>
+          <div class="subtitle">Family Edition</div>
+        </div>
+      </div>
+      <div class="topActions">
+        <button id="btnFullscreen" class="btn ghost">Fullscreen</button>
+        <button id="btnHelp" class="btn ghost">Help</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card" id="setupCard">
+        <h2>Game Setup</h2>
+
+        <div class="row">
+          <label>Teams (comma separated)</label>
+          <input id="teamsInput" type="text" value="Mum, Dad, Kids" />
+          <div class="hint">Tip: Add more teams like “Uncle Dave”.</div>
+        </div>
+
+        <div class="row">
+          <label>Round pack</label>
+          <select id="roundSelect"></select>
+          <div class="hint">Each pack is a set of questions with zero repeats.</div>
+        </div>
+
+        <div class="row">
+          <label>Intro length</label>
+          <div class="segmented" id="lengthSelector">
+            <button data-len="2">2s</button>
+            <button data-len="3" class="active">3s</button>
+            <button data-len="5">5s</button>
+            <button data-len="10">10s</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Scoring</label>
+          <div class="segmented" id="scoringSelector">
+            <button data-mode="any" class="active">Artist or song (1pt)</button>
+            <button data-mode="both">Artist + song (2pt)</button>
+          </div>
+          <div class="hint">Use Reveal then award points by tapping the team.</div>
+        </div>
+
+        <div class="row">
+          <label>Question count</label>
+          <div class="segmented" id="countSelector">
+            <button data-count="10">10</button>
+            <button data-count="20" class="active">20</button>
+            <button data-count="30">30</button>
+            <button data-count="40">40</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnStart" class="btn primary">Start Game</button>
+        </div>
+
+        <div class="smallprint">
+          <div>📺 Works great when mirrored/cast from your phone or laptop.</div>
+          <div>🎵 Add your own intro clips in <code>assets/tracks/</code>.</div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="gameCard">
+        <div class="gameHeader">
+          <div>
+            <div class="kicker" id="packName">Round Pack</div>
+            <h2 id="roundTitle">Get Ready</h2>
+          </div>
+          <div class="pillGroup">
+            <div class="pill" id="trackCounter">0 / 0</div>
+            <div class="pill subtle" id="nowPlaying">—</div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="prompt" id="prompt">Tap Play to start!</div>
+
+          <div class="controls">
+            <button id="btnPlay" class="btn primary">▶ Play Intro</button>
+            <button id="btnStop" class="btn">⏹ Stop</button>
+            <button id="btnReveal" class="btn">👀 Reveal</button>
+          </div>
+
+          <div class="answer hidden" id="answerBox">
+            <div class="answerLine"><span class="muted">Artist:</span> <span id="ansArtist">—</span></div>
+            <div class="answerLine"><span class="muted">Song:</span> <span id="ansSong">—</span></div>
+            <div class="badges">
+              <span class="badge" id="badgeDecade">—</span>
+              <span class="badge" id="badgeCat">—</span>
+            </div>
+          </div>
+
+          <div class="timerRow">
+            <div class="barWrap">
+              <div class="bar" id="bar"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="teamsHeader">
+            <h3>Scoreboard</h3>
+            <div class="tiny muted">Tap + to award points</div>
+          </div>
+          <div class="teams" id="teams"></div>
+
+          <div class="actions split">
+            <button id="btnSkip" class="btn ghost">Skip Track</button>
+            <button id="btnNext" class="btn">Next Track ➜</button>
+          </div>
+
+          <div class="actions split">
+            <button id="btnReset" class="btn danger">Hard Reset</button>
+            <button id="btnEnd" class="btn ghost">End & Show Winner</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="winnerCard">
+        <h2>🏆 Winner</h2>
+        <div class="winnerName" id="winnerName">—</div>
+        <div class="winnerScores" id="winnerScores"></div>
+        <div class="actions">
+          <button id="btnPlayAgain" class="btn primary">Play Again</button>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="modal hidden" id="helpModal">
+      <div class="modalInner">
+        <div class="modalHeader">
+          <div class="modalTitle">How to run this on TV</div>
+          <button id="btnCloseHelp" class="btn ghost">Close</button>
+        </div>
+        <div class="modalBody">
+          <ol>
+            <li>Open the game on your phone or laptop.</li>
+            <li>Mirror/cast your screen to the TV (Chromecast / AirPlay / HDMI).</li>
+            <li>Hit <b>Fullscreen</b> for maximum game-show energy.</li>
+            <li>Tap <b>Play Intro</b> → shout answers → tap the winning team to score.</li>
+          </ol>
+          <p class="muted">
+            If audio plays from your phone instead of TV, connect a Bluetooth speaker to your phone,
+            or use HDMI from a laptop.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span class="muted">Personal use • Add your own audio clips • No repeats per session</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
